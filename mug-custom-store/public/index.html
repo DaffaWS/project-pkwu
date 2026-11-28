@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mug Custom Studio — Custom Bebas, Kemasan Kado & Pengiriman Seluruh Area</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Interactive Map CSS (OpenStreetMap & Google Maps Coordinates) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        ☕ <span>MugCustom Studio</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="nav-badge">🔥 Promo Beli 5 Cuma 100k (20k/pcs)</span>
+        <a href="#order-now" class="btn-nav-order">Pesan via WA</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero Header Scrapbook Y2K -->
+    <section class="hero">
+      <div class="hero-pill">
+        ✨ Terbuka untuk Umum &amp; Pelajar • Siap Antar / Ambil Sendiri di Toko
+      </div>
+      <h1 class="hero-title">
+        Mug Custom Estetik, <span class="highlight">Bebas Desain &amp; Siap Kirim!</span>
+      </h1>
+      <p class="hero-sub">
+        Pesan mug satuan, couple buat ayang, atau souvenir acara/komunitas. Bisa <strong>ambil langsung ke lokasi toko</strong> atau <strong>diantar ke rumah</strong> (Gratis ongkir s/d radius 3 km)!
+      </p>
+    </section>
+
+    <!-- 3 STUDIO PHOTOGRAPHY SHOWCASE CARDS -->
+    <section class="photo-gallery-banner">
+      
+      <!-- FOTO 1: 1 Gelas Spotify Single -->
+      <div class="photo-card-polaroid" id="preview-single">
+        <div class="washi-tape"></div>
+        <div class="polaroid-img-wrapper">
+          <img src="assets/photo-mug-single.svg" alt="Studio Photo Single Custom Mug Spotify">
+          <span class="photo-tag-pill">📸 Studio Photo 1/1</span>
+        </div>
+        <div class="polaroid-caption">
+          <h3 class="polaroid-title">Paket Kado Satuan (1 Pcs)</h3>
+          <div class="polaroid-price">Rp 22.000 <span>/ pcs</span></div>
+          <p class="polaroid-desc">1 Mug keramik SNI + Free Desain Spotify/Quotes + Dus polos tebal.</p>
+        </div>
+      </div>
+
+      <!-- FOTO 2: 2 Gelas Couple Chibi -->
+      <div class="photo-card-polaroid" id="preview-couple">
+        <div class="washi-tape" style="background: rgba(244, 114, 182, 0.75);"></div>
+        <div class="polaroid-img-wrapper">
+          <img src="assets/photo-mug-couple.svg" alt="Studio Photo 2 Gelas Mug Couple Chibi">
+          <span class="photo-tag-pill" style="background: rgba(225, 29, 72, 0.85);">❤️ Favorit Pasangan</span>
+        </div>
+        <div class="polaroid-caption">
+          <h3 class="polaroid-title">Paket Couple (2 Pcs)</h3>
+          <div class="polaroid-price">Rp 45.000 <span>(Hemat 5k)</span></div>
+          <p class="polaroid-desc">Sepasang mug desain sambung karakter chibi lucu cowok &amp; cewek buat ayang.</p>
+        </div>
+      </div>
+
+      <!-- FOTO 3: Box Jendela Depan Saja + Pita Geser Pinggir + Paper Bag Kraft -->
+      <div class="photo-card-polaroid" id="preview-packaging">
+        <div class="washi-tape" style="background: rgba(16, 185, 129, 0.75);"></div>
+        <div class="polaroid-img-wrapper">
+          <img src="assets/photo-packaging.svg" alt="Studio Photo Box Window dan Paper Bag">
+          <span class="photo-tag-pill" style="background: rgba(136, 19, 38, 0.9);">🎁 Kemasan Kado Real</span>
+        </div>
+        <div class="polaroid-caption">
+          <h3 class="polaroid-title">Box Window &amp; Paper Bag</h3>
+          <div class="polaroid-price">Mulai +Rp 1.500 <span>/ item</span></div>
+          <p class="polaroid-desc">Dus putih jendela mika depan (pita geser pinggir) + hang tag kertas tebal + tas kraft cokelat.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FORM & INTERACTIVE ORDER CUSTOMIZER -->
+    <div class="shop-layout" id="order-now">
+      
+      <!-- Left Column: Form Steps -->
+      <div class="customizer-column">
+        
+        <!-- STEP 1: PILIH 3 MACAM PAKET UTAMA -->
+        <div class="scrapbook-card">
+          <div class="section-head">
+            <span class="step-badge">1</span>
+            <div>
+              <h2>Pilih Paket Mug Utama</h2>
+              <p>Pilih paket satuan, edisi couple bareng ayang, atau promo geng 5 pcs</p>
+            </div>
+          </div>
+
+          <div class="package-grid">
+            
+            <!-- 1. Satuan -->
+            <div class="pkg-option active" id="opt-single" data-pkg="single">
+              <div class="pkg-name">1 Mug Custom</div>
+              <div class="pkg-cost">Rp 22.000 <small>/ pcs</small></div>
+              <ul class="pkg-bullets">
+                <li>☕ 1 Pcs Mug Keramik SNI</li>
+                <li>🎨 Free Desain Standar</li>
+                <li>📦 Kemasan Polos Aman</li>
+              </ul>
+              
+              <div class="pkg-qty-row" id="single-qty-box">
+                <span style="font-size: 0.82rem; font-weight: 700;">Jumlah Mug:</span>
+                <div class="qty-pill">
+                  <button type="button" class="qty-btn" id="btn-qty-minus">-</button>
+                  <span class="qty-num" id="val-qty-single">1</span>
+                  <button type="button" class="qty-btn" id="btn-qty-plus">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Paket Couple (2 Pcs) -->
+            <div class="pkg-option" id="opt-couple" data-pkg="couple">
+              <div class="pkg-name">Paket Couple (2 Pcs)</div>
+              <div class="pkg-cost">Rp 45.000 <small>(Hemat 5k!)</small></div>
+              <ul class="pkg-bullets">
+                <li>👩‍❤️‍👨 2 Pcs Mug Desain Sambung</li>
+                <li>💖 Desain Chibi / Foto Berdua</li>
+                <li>✨ Jatuh 22.5k / pcs</li>
+              </ul>
+            </div>
+
+            <!-- 3. Promo Paket Geng 5 Pcs -->
+            <div class="pkg-option" id="opt-pack5" data-pkg="pack5">
+              <div class="popular-ribbon">PALING HEMAT ⭐</div>
+              <div class="pkg-name">Promo Geng (5 Pcs)</div>
+              <div class="pkg-cost">Rp 100.000 <small>(Hanya 20k/pcs!)</small></div>
+              <ul class="pkg-bullets">
+                <li>🔥 Hemat Rp 10.000 - 25.000</li>
+                <li>👯 Boleh beda-beda foto / nama</li>
+                <li>💳 Bisa DP Rp 10.000 / pcs</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- STEP 2: TAMBAHAN KEMASAN (ADD-ONS A LA CARTE) -->
+        <div class="scrapbook-card">
+          <div class="section-head">
+            <span class="step-badge">2</span>
+            <div>
+              <h2>Pilih Kemasan Tambahan (Add-Ons)</h2>
+              <p>Pilih eceran terpisah atau ambil paket kado komplit hemat!</p>
+            </div>
+          </div>
+
+          <!-- Promo Pancingan Komplit -->
+          <label class="bundle-card-scrapbook" for="chk-bundle">
+            <div class="bundle-info-left">
+              <span class="bundle-icon">🎁</span>
+              <div>
+                <div class="bundle-h">
+                  PAKET KADO KOMPLIT (Semua Kemasan)
+                  <span class="bundle-tag-saving">HEMAT Rp 2.000</span>
+                </div>
+                <div class="bundle-p">Sudah dapat: Box Window + Paper Bag Kraft + Pita Satin + Kartu Ucapan Hang Tag</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <input type="checkbox" id="chk-bundle" class="addon-check">
+              <span style="font-weight: 900; color: #9A3412; font-size: 1.1rem;">+ Rp 5.000</span>
+            </div>
+          </label>
+
+          <!-- A La Carte Items -->
+          <div class="addons-vertical">
+            
+            <!-- Box Window -->
+            <label class="addon-row-item" for="chk-box">
+              <div class="addon-left">
+                <input type="checkbox" id="chk-box" class="addon-check">
+                <div>
+                  <div class="addon-name">+ Box Mug Window</div>
+                  <div class="addon-sub">Dus putih tebal dengan 1 jendela mika transparan di depan</div>
+                </div>
+              </div>
+              <div class="addon-val">+ Rp 2.000</div>
+            </label>
+
+            <!-- Paper Bag -->
+            <label class="addon-row-item" for="chk-paperbag">
+              <div class="addon-left">
+                <input type="checkbox" id="chk-paperbag" class="addon-check">
+                <div>
+                  <div class="addon-name">+ Paper Bag Kraft</div>
+                  <div class="addon-sub">Tas tenteng cokelat estetik dengan tali pilin alami</div>
+                </div>
+              </div>
+              <div class="addon-val">+ Rp 2.000</div>
+            </label>
+
+            <!-- Pita Satin -->
+            <div>
+              <label class="addon-row-item" for="chk-ribbon">
+                <div class="addon-left">
+                  <input type="checkbox" id="chk-ribbon" class="addon-check">
+                  <div>
+                    <div class="addon-name">+ Pita Satin Mewah</div>
+                    <div class="addon-sub">Ikat simpul pita di atas box (posisi pita digeser ke tepi kanan agar jendela tidak tertutup)</div>
+                  </div>
+                </div>
+                <div class="addon-val">+ Rp 1.500</div>
+              </label>
+
+              <!-- Dropdown Warna Pita -->
+              <div class="ribbon-dropdown-wrap" id="ribbon-color-row">
+                <span>🎀 Pilihan Warna Pita:</span>
+                <select id="select-ribbon-color">
+                  <option value="Merah Maroon">Merah Maroon (Best Seller Kado)</option>
+                  <option value="Biru Navy">Biru Navy Elegan</option>
+                  <option value="Gold">Gold Kemewahan</option>
+                  <option value="Soft Pink">Pastel Soft Pink</option>
+                  <option value="Hitam">Hitam Minimalis</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kartu Ucapan / Hang Tag -->
+            <label class="addon-row-item" for="chk-greeting">
+              <div class="addon-left">
+                <input type="checkbox" id="chk-greeting" class="addon-check">
+                <div>
+                  <div class="addon-name">+ Kartu Ucapan / Hang Tag</div>
+                  <div class="addon-sub">Bahan kertas Brief Card/Manila tebal menjuntai di pita</div>
+                </div>
+              </div>
+              <div class="addon-val">+ Rp 1.500</div>
+            </label>
+
+            <!-- Jasa Desain Tambahan -->
+            <label class="addon-row-item" for="chk-design-svc">
+              <div class="addon-left">
+                <input type="checkbox" id="chk-design-svc" class="addon-check">
+                <div>
+                  <div class="addon-name">+ Jasa Desain Khusus / Ilustrasi</div>
+                  <div class="addon-sub">Untuk permintaan edit kartun, vektor, atau desain rumit khusus</div>
+                </div>
+              </div>
+              <div class="addon-val">+ Rp 3.000</div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- STEP 3: DESAIN & KARTU UCAPAN -->
+        <div class="scrapbook-card">
+          <div class="section-head">
+            <span class="step-badge">3</span>
+            <div>
+              <h2>Detail Desain &amp; Ucapan</h2>
+              <p>Beri tahu kami konsep gambar atau tulisan yang kamu inginkan</p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="input-design">Konsep Desain Mug: <span>(opsional)</span></label>
+            <textarea id="input-design" class="textarea-box" placeholder="Contoh: Desain pemutar musik Spotify foto berdua + judul lagu 'Melukis Senja' / Request tema kartun chibi..."></textarea>
+            <div class="info-note-yellow">
+              💡 Foto atau gambar mentah HD bisa kamu kirim langsung via chat WhatsApp saat konfirmasi pesanan.
+            </div>
+          </div>
+
+          <div class="form-field" id="box-greeting-text" style="display: none;">
+            <label for="input-greeting">Tulis Pesan untuk Kartu Ucapan: <span>(Kertas Hang Tag)</span></label>
+            <textarea id="input-greeting" class="textarea-box" placeholder="Tuliskan ucapan kado manis di sini (Contoh: Happy Birthday Sarah, semoga makin sukses!)"></textarea>
+          </div>
+        </div>
+
+        <!-- STEP 4: METODE PENGIRIMAN & LOKASI MAPS (FITUR BARU) -->
+        <div class="scrapbook-card">
+          <div class="section-head">
+            <span class="step-badge">4</span>
+            <div>
+              <h2>Metode Pengambilan &amp; Pengiriman</h2>
+              <p>Ambil langsung di toko atau kami antarkan ke lokasimu</p>
+            </div>
+          </div>
+
+          <!-- Pilihan Pickup vs Delivery -->
+          <div class="delivery-type-toggle">
+            <div class="delivery-chip active" id="chip-pickup" data-type="pickup">
+              <span style="font-size: 1.4rem;">🏪</span>
+              <div>
+                <div style="font-weight: 800;">Ambil di Toko (Self Pickup)</div>
+                <div style="font-size: 0.75rem; color: #059669; font-weight: 700;">Gratis Ongkir (Rp 0)</div>
+              </div>
+            </div>
+
+            <div class="delivery-chip" id="chip-delivery" data-type="delivery">
+              <span style="font-size: 1.4rem;">🛵</span>
+              <div>
+                <div style="font-weight: 800;">Kirim ke Alamat Saya</div>
+                <div style="font-size: 0.75rem; color: #EA580C; font-weight: 700;">Gratis s/d 3 km (Cek Jarak)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keterangan Ambil di Toko -->
+          <div id="pickup-info-box" class="pickup-card-info">
+            <div style="font-weight: 800; color: #1E293B; margin-bottom: 0.2rem;">📍 Lokasi Pengambilan Pesanan:</div>
+            <div style="font-size: 0.85rem; color: #475569;" id="store-address-text">
+              MugCustom Studio (Dekat SMKN / Gedung TKJ)
+            </div>
+            <div style="margin-top: 0.5rem; font-size: 0.78rem; color: #059669; font-weight: 700;">
+              ✓ Jam operasional fleksibel, barang bisa diambil saat jam istirahat / pulang sekolah / sore hari.
+            </div>
+          </div>
+
+          <!-- Box Pengiriman & Google Maps Picker -->
+          <div id="delivery-map-section" style="display: none;">
+            
+            <div class="map-action-bar">
+              <button type="button" class="btn-locate-me" id="btn-get-gps">
+                📍 Deteksi Lokasi Saya Otomatis (GPS)
+              </button>
+              <span style="font-size: 0.78rem; color: #64748B;">Atau geser pin biru di peta:</span>
+            </div>
+
+            <!-- Kontainer Peta Leaflet/OpenStreetMap -->
+            <div id="leaflet-map-container" class="map-wrapper"></div>
+
+            <!-- Kalkulator Radius & Ongkir Card -->
+            <div class="distance-result-badge">
+              <div class="dist-left">
+                <span style="font-size: 1.5rem;">📏</span>
+                <div>
+                  <div style="font-size: 0.8rem; color: #64748B;">Perkiraan Jarak dari Toko:</div>
+                  <div style="font-size: 1.15rem; font-weight: 900; color: #1E293B;" id="distance-km-label">0.0 km</div>
+                </div>
+              </div>
+              <div class="dist-right">
+                <div style="font-size: 0.8rem; color: #64748B;">Biaya Ongkos Kirim:</div>
+                <div style="font-size: 1.25rem; font-weight: 900; color: #059669;" id="shipping-fee-label">GRATIS (Rp 0)</div>
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-top: 1rem;">
+              <label for="input-address">Detail Alamat Lengkap &amp; Patokan Rumah: *</label>
+              <textarea id="input-address" class="textarea-box" style="min-height: 65px;" placeholder="Contoh: Jl. Kenanga No. 12, Pagar hitam sebelah warung Bu Siti, RT 02 / RW 04"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- STEP 5: IDENTITAS PEMESAN -->
+        <div class="scrapbook-card">
+          <div class="section-head">
+            <span class="step-badge">5</span>
+            <div>
+              <h2>Identitas Pemesan</h2>
+              <p>Untuk umum &amp; pelajar — data nota pesanan di Google Sheets</p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="input-name">Nama Pemesan: *</label>
+            <input type="text" id="input-name" class="input-box" placeholder="Nama lengkap atau nama panggilanmu" required>
+          </div>
+
+          <div class="form-field">
+            <label for="input-phone">Nomor WhatsApp Aktif: *</label>
+            <input type="tel" id="input-phone" class="input-box" placeholder="Contoh: 081234567890" required>
+          </div>
+
+          <div class="form-field">
+            <label for="input-note">Kategori Pemesan / Catatan Tambahan: <span>(opsional)</span></label>
+            <input type="text" id="input-note" class="input-box" placeholder="Contoh: Umum / Kelas XII TKJ 2 / Mau request jam kirim sore">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sticky Summary & Checkout -->
+      <aside class="order-sidebar">
+        <div class="summary-scrapbook">
+          
+          <div class="summary-head">
+            <span>Ringkasan Order</span>
+            <span>☕</span>
+          </div>
+
+          <ul class="summary-list">
+            <!-- Paket Pokok -->
+            <li class="sum-item">
+              <span id="sum-pkg-title" style="font-weight: 700;">1 Mug Custom (1 pcs)</span>
+              <span id="sum-pkg-price" style="font-weight: 700;">Rp 22.000</span>
+            </li>
+
+            <!-- Addons Items Container -->
+            <div id="sum-addons-box">
+              <li class="sum-item" style="color: #94A3B8;">
+                <span>Tanpa kemasan tambahan</span>
+                <span>Rp 0</span>
+              </li>
+            </div>
+
+            <!-- Ongkir Row -->
+            <li class="sum-item" style="border-top: 1px dashed #E5DFD5; padding-top: 0.6rem; margin-top: 0.6rem;">
+              <span id="sum-shipping-title" style="font-weight: 600;">Metode: Ambil di Toko</span>
+              <span id="sum-shipping-cost" style="font-weight: 700; color: #059669;">Rp 0</span>
+            </li>
+          </ul>
+
+          <!-- Pilihan DP / Lunas -->
+          <div class="payment-box">
+            <label style="font-size: 0.85rem; font-weight: 800; color: #1E293B;">Metode Pembayaran:</label>
+            <div class="payment-toggle">
+              <div class="payment-btn active" data-pay="Lunas">
+                ✅ Lunas di Awal
+              </div>
+              <div class="payment-btn" data-pay="DP Dulu (10k/mug)">
+                💵 DP Dulu (10k/mug)
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Akhir -->
+          <div class="total-box">
+            <div>
+              <div class="total-title">Total Biaya</div>
+              <small style="color: #64748B; font-size: 0.75rem;" id="sum-sub-note">Sudah termasuk ongkir</small>
+            </div>
+            <div class="total-rp" id="sum-grand-total">Rp 22.000</div>
+          </div>
+
+          <!-- CTA Kirim WA -->
+          <button type="button" id="btn-submit-order" class="btn-wa-order">
+            <span>Kirim Pesanan ke WhatsApp</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
+            </svg>
+          </button>
+
+          <p style="text-align: center; font-size: 0.72rem; color: #94A3B8; margin-top: 0.8rem;">
+            🔒 Data pesanan &amp; titik koordinat Maps tersimpan ke Google Sheets
+          </p>
+
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Modal Konfirmasi Sukses -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal-card">
+      <div class="modal-circle-icon">✓</div>
+      <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 0.5rem;">Pesanan Berhasil Dicatat!</h2>
+      <p style="font-size: 0.88rem; color: #64748B; margin-bottom: 1.2rem;">
+        Detail pesananmu sudah tersimpan rapi di Google Sheets. Silakan klik tombol di bawah untuk membuka chat WhatsApp Owner!
+      </p>
+
+      <div style="background: #F8FAFC; border: 1.5px dashed #CBD5E1; padding: 0.7rem; border-radius: 8px; font-weight: 800; color: #EA580C; margin-bottom: 1.2rem;" id="modal-order-code">
+        Kode Order: #MUG-12345
+      </div>
+
+      <a href="#" id="modal-wa-link" target="_blank" class="btn-modal-wa">
+        Lanjut Chat WhatsApp Owner Sekarang 🚀
+      </a>
+      <button type="button" class="btn-modal-back" id="btn-close-modal">
+        Kembali ke Website
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p><strong>Mug Custom Studio</strong> — Terbuka untuk Umum &amp; Pelajar</p>
+    <p style="margin-top: 0.3rem;">Hosting di Netlify &amp; Database Otomatis Google Sheets Cloud</p>
+  </footer>
+
+  <!-- Leaflet Interactive Maps JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

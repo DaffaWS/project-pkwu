@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgGradCouple" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FCF8F2"/>
+      <stop offset="60%" stop-color="#F2E6D5"/>
+      <stop offset="100%" stop-color="#DECBB3"/>
+    </radialGradient>
+    <linearGradient id="woodGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C29A6C"/>
+      <stop offset="40%" stop-color="#A57B4D"/>
+      <stop offset="100%" stop-color="#6E4D27"/>
+    </linearGradient>
+    <filter id="shadowCouple" x="-15%" y="-10%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#3B2610" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background Warm Interior Bokeh -->
+  <rect width="500" height="500" fill="url(#bgGradCouple)"/>
+
+  <!-- Potted Plant Bokeh in background -->
+  <circle cx="70" cy="190" r="35" fill="#6A8B61" opacity="0.4" filter="blur(3px)"/>
+  <circle cx="100" cy="170" r="40" fill="#4E6E45" opacity="0.4" filter="blur(3px)"/>
+  <rect x="75" y="220" width="40" height="55" fill="#8F6A48" opacity="0.4" rx="3" filter="blur(2px)"/>
+
+  <!-- Table -->
+  <rect x="0" y="270" width="500" height="230" fill="url(#woodGrad2)"/>
+  <line x1="0" y1="315" x2="500" y2="315" stroke="#7A562D" stroke-width="1.5" opacity="0.35"/>
+  <line x1="0" y1="375" x2="500" y2="375" stroke="#5E3E1A" stroke-width="2" opacity="0.3"/>
+
+  <!-- Shadows -->
+  <ellipse cx="170" cy="385" rx="75" ry="20" fill="#3E240D" opacity="0.35" filter="url(#shadowCouple)"/>
+  <ellipse cx="330" cy="385" rx="75" ry="20" fill="#3E240D" opacity="0.35" filter="url(#shadowCouple)"/>
+
+  <!-- MUG 1 (LEFT - AYANG COWOK) -->
+  <path d="M 105 210 C 50 210, 50 310, 105 310" fill="none" stroke="#F1EFEA" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 105 210 C 60 210, 60 310, 105 310" fill="none" stroke="#FAF8F5" stroke-width="17" stroke-linecap="round"/>
+  <rect x="100" y="165" width="140" height="185" rx="14" fill="#FBF9F5" filter="url(#shadowCouple)"/>
+  <ellipse cx="170" cy="165" rx="70" ry="12" fill="#EAE5DA"/>
+  <ellipse cx="170" cy="165" rx="64" ry="8" fill="#FBF9F5"/>
+
+  <!-- Chibi Boy Print -->
+  <circle cx="170" cy="225" r="28" fill="#FFEDD5"/>
+  <!-- Hair Boy -->
+  <path d="M 142 220 Q 170 195 198 220 Q 190 200 170 198 Q 150 200 142 220 Z" fill="#27272A"/>
+  <!-- Eyes & Blush -->
+  <circle cx="160" cy="225" r="3.5" fill="#27272A"/>
+  <circle cx="180" cy="225" r="3.5" fill="#27272A"/>
+  <ellipse cx="154" cy="232" rx="4" ry="2.5" fill="#FCA5A5"/>
+  <ellipse cx="186" cy="232" rx="4" ry="2.5" fill="#FCA5A5"/>
+  <path d="M 165 235 Q 170 240 175 235" stroke="#27272A" stroke-width="2" fill="none"/>
+  <!-- Orange Hoodie -->
+  <path d="M 145 255 Q 170 245 195 255 L 200 295 L 140 295 Z" fill="#F97316"/>
+  <text x="170" y="320" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#EA580C" text-anchor="middle">Aku &amp; Ayang</text>
+
+  <!-- MUG 2 (RIGHT - AYANG CEWEK) -->
+  <path d="M 395 210 C 450 210, 450 310, 395 310" fill="none" stroke="#F1EFEA" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 395 210 C 440 210, 440 310, 395 310" fill="none" stroke="#FAF8F5" stroke-width="17" stroke-linecap="round"/>
+  <rect x="260" y="165" width="140" height="185" rx="14" fill="#FBF9F5" filter="url(#shadowCouple)"/>
+  <ellipse cx="330" cy="165" rx="70" ry="12" fill="#EAE5DA"/>
+  <ellipse cx="330" cy="165" rx="64" ry="8" fill="#FBF9F5"/>
+
+  <!-- Chibi Girl Print -->
+  <circle cx="330" cy="225" r="28" fill="#FFEDD5"/>
+  <!-- Long Hair Girl -->
+  <path d="M 302 225 Q 330 195 358 225 L 360 270 Q 355 260 348 245 Q 330 205 312 245 Q 305 260 300 270 Z" fill="#3B2610"/>
+  <circle cx="320" cy="225" r="3.5" fill="#27272A"/>
+  <circle cx="340" cy="225" r="3.5" fill="#27272A"/>
+  <ellipse cx="314" cy="232" rx="4" ry="2.5" fill="#F472B6"/>
+  <ellipse cx="346" cy="232" rx="4" ry="2.5" fill="#F472B6"/>
+  <path d="M 325 235 Q 330 240 335 235" stroke="#27272A" stroke-width="2" fill="none"/>
+  <!-- Pink Hoodie & Hair Clip -->
+  <polygon points="346,204 354,208 348,212" fill="#F43F5E"/>
+  <path d="M 305 255 Q 330 245 355 255 L 360 295 L 300 295 Z" fill="#FB7185"/>
+  <text x="330" y="320" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#E11D48" text-anchor="middle">Best Couple ❤️</text>
+
+  <!-- Love connector floating hearts -->
+  <path d="M 250 195 Q 253 190 256 195 Q 260 200 250 208 Q 240 200 244 195 Z" fill="#EF4444"/>
+  <path d="M 235 175 Q 238 170 241 175 Q 244 180 235 186 Q 226 180 229 175 Z" fill="#F43F5E" opacity="0.8"/>
+</svg>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Setup &amp; Toko Manager — MugCustom Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet Maps CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Styling khusus Admin Panel */
+    .admin-header {
+      background: #1E293B;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-bottom: 3px solid #F97316;
+    }
+    .admin-nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .admin-badge {
+      background: #DC2626;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .admin-auth-screen {
+      max-width: 420px;
+      margin: 4rem auto;
+      background: white;
+      padding: 2.2rem;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+      border: 1px solid #E2E8F0;
+      text-align: center;
+    }
+    .admin-panel-content {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: none;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+    @media (max-width: 850px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+    .admin-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.8rem;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      margin-bottom: 1.5rem;
+    }
+    .admin-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .admin-card-sub {
+      font-size: 0.8rem;
+      color: #64748B;
+      margin-bottom: 1.25rem;
+    }
+    .admin-input-group {
+      margin-bottom: 1rem;
+    }
+    .admin-input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+    .admin-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .admin-input:focus {
+      border-color: #EA580C;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+    }
+    .btn-admin-save {
+      width: 100%;
+      padding: 0.95rem;
+      background: #EA580C;
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-admin-save:hover {
+      background: #C2410C;
+      transform: translateY(-2px);
+    }
+    .btn-admin-save:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .alert-success {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1.5px solid #86EFAC;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: none;
+    }
+    .map-admin-box {
+      width: 100%;
+      height: 240px;
+      border-radius: 10px;
+      border: 2px solid #E2E8F0;
+      margin-top: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+  </style>
+</head>
+<body style="background: #F8FAFC;">
+
+  <!-- Admin Top Bar -->
+  <header class="admin-header">
+    <div class="admin-nav">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.4rem;">⚙️</span>
+        <div>
+          <span style="font-weight: 900; font-size: 1.15rem; letter-spacing: -0.3px;">ADMIN SETUP</span>
+          <span style="font-size: 0.75rem; color: #94A3B8; display: block;">MugCustom Studio Backend Management</span>
+        </div>
+      </div>
+      <div>
+        <span class="admin-badge">AREA PRIVATE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. LOGIN PIN SCREEN (KEAMANAN) -->
+  <div class="admin-auth-screen" id="admin-auth-box">
+    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔒</div>
+    <h2 style="font-weight: 900; font-size: 1.35rem; margin-bottom: 0.3rem;">Autentikasi Owner</h2>
+    <p style="font-size: 0.82rem; color: #64748B; margin-bottom: 1.5rem;">
+      Masukkan PIN Admin untuk mengakses pengaturan toko &amp; maps.
+    </p>
+
+    <div class="admin-input-group">
+      <input type="password" id="admin-pin-input" class="admin-input" style="text-align: center; font-size: 1.4rem; letter-spacing: 8px;" placeholder="****" maxlength="8">
+    </div>
+
+    <button type="button" id="btn-admin-login" class="btn-admin-save" style="margin-top: 0.8rem;">
+      Buka Pengaturan Toko
+    </button>
+    <div style="margin-top: 1rem; font-size: 0.75rem; color: #94A3B8;">
+      Default PIN awal: <strong>1234</strong> (Dapat diubah di Google Sheets)
+    </div>
+  </div>
+
+  <!-- 2. MAIN ADMIN SETUP DASHBOARD -->
+  <div class="admin-panel-content" id="admin-main-panel">
+    
+    <div class="alert-success" id="save-alert">
+      ✓ Berhasil! Pengaturan toko dan harga telah diperbarui &amp; disinkronkan ke Google Sheets.
+    </div>
+
+    <div class="admin-grid">
+      
+      <!-- KOLOM KIRI: KONFIGURASI TOKO & NOMOR WA -->
+      <div>
+        <div class="admin-card">
+          <div class="admin-card-title">🏪 Informasi Toko &amp; WhatsApp</div>
+          <div class="admin-card-sub">Atur nomor WhatsApp penerima order dan identitas tokomu</div>
+
+          <div class="admin-input-group">
+            <label for="adm-store-name">Nama Brand / Toko:</label>
+            <input type="text" id="adm-store-name" class="admin-input" placeholder="MugCustom Studio">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="adm-owner-wa">Nomor WhatsApp Owner: *</label>
+            <input type="tel" id="adm-owner-wa" class="admin-input" placeholder="6281234567890 (Gunakan format 62)">
+            <small style="font-size: 0.72rem; color: #64748B;">PENTING: Gunakan awalan 62 (contoh: 6289512345678) tanpa spasi atau +</small>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="adm-store-status">Status Toko:</label>
+            <select id="adm-store-status" class="admin-input">
+              <option value="BUKA">🟢 BUKA (Menerima Order)</option>
+              <option value="TUTUP">🔴 TUTUP / FULL ORDER (Istirahat Sementara)</option>
+            </select>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="adm-min-dp">Minimal DP per Mug (Rp):</label>
+            <input type="number" id="adm-min-dp" class="admin-input" placeholder="10000">
+          </div>
+
+          <div class="admin-input-group">
+            <label for="adm-ribbon-colors">Pilihan Warna Pita Satin (Pisahkan dengan koma):</label>
+            <input type="text" id="adm-ribbon-colors" class="admin-input" placeholder="Merah Maroon, Biru Navy, Gold, Soft Pink, Hitam">
+            <small style="font-size: 0.72rem; color: #64748B;">Tips: Jika Anda hanya punya stok pita merah saja, cukup tulis: <strong>Merah Maroon</strong> (atau <strong>Merah Saja</strong>). Pilihan di website pembeli akan otomatis menyesuaikan!</small>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-title">💰 Daftar Harga Produk &amp; Add-Ons (Rp)</div>
+          <div class="admin-card-sub">Ubah harga jual kapan saja secara real-time</div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="admin-input-group">
+              <label for="adm-price-single">Mug Satuan (pcs):</label>
+              <input type="number" id="adm-price-single" class="admin-input" placeholder="22000">
+            </div>
+            <div class="admin-input-group">
+              <label for="adm-price-couple">Paket Couple (2 pcs):</label>
+              <input type="number" id="adm-price-couple" class="admin-input" placeholder="45000">
+            </div>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="adm-price-pack5">Promo Geng (5 pcs):</label>
+            <input type="number" id="adm-price-pack5" class="admin-input" placeholder="100000">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="admin-input-group">
+              <label for="adm-price-box">Box Window:</label>
+              <input type="number" id="adm-price-box" class="admin-input" placeholder="2000">
+            </div>
+            <div class="admin-input-group">
+              <label for="adm-price-paperbag">Paper Bag Kraft:</label>
+              <input type="number" id="adm-price-paperbag" class="admin-input" placeholder="2000">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="admin-input-group">
+              <label for="adm-price-ribbon">Pita Satin:</label>
+              <input type="number" id="adm-price-ribbon" class="admin-input" placeholder="1500">
+            </div>
+            <div class="admin-input-group">
+              <label for="adm-price-greeting">Kartu Ucapan / Hang Tag:</label>
+              <input type="number" id="adm-price-greeting" class="admin-input" placeholder="1500">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="admin-input-group">
+              <label for="adm-price-bundle">Paket Kado Komplit:</label>
+              <input type="number" id="adm-price-bundle" class="admin-input" placeholder="5000">
+            </div>
+            <div class="admin-input-group">
+              <label for="adm-price-design">Jasa Desain Khusus:</label>
+              <input type="number" id="adm-price-design" class="admin-input" placeholder="3000">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: TITIK MAPS RUMAH & ONGKIR -->
+      <div>
+        <div class="admin-card">
+          <div class="admin-card-title">📍 Titik Rumah / Toko Owner di Google Maps</div>
+          <div class="admin-card-sub">Titik ini menjadi pusat hitungan jarak radius km ke rumah pembeli</div>
+
+          <div class="admin-input-group">
+            <label for="adm-store-address">Alamat Fisik Toko / Rumah / Tempat Ambil:</label>
+            <textarea id="adm-store-address" class="admin-input" style="min-height: 60px;" placeholder="Contoh: Jl. Pendidikan No. 45 (Dekat Gedung TKJ), Kota Anda"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <button type="button" id="btn-adm-gps" style="background:#EEF2FF; border:1px solid #C7D2FE; color:#4338CA; padding:0.45rem 0.8rem; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">
+              📍 Deteksi Lokasi Rumah Saya Sekarang (GPS)
+            </button>
+            <span style="font-size:0.75rem; color:#64748B; align-self:center;">Atau geser pin merah di peta:</span>
+          </div>
+
+          <!-- MAP CONTAINER ADMIN -->
+          <div id="admin-map" class="map-admin-box"></div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="admin-input-group">
+              <label for="adm-lat">Latitude Toko:</label>
+              <input type="text" id="adm-lat" class="admin-input" placeholder="-6.175392">
+            </div>
+            <div class="admin-input-group">
+              <label for="adm-lng">Longitude Toko:</label>
+              <input type="text" id="adm-lng" class="admin-input" placeholder="106.827153">
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-title">🛵 Aturan Jarak &amp; Ongkir</div>
+          <div class="admin-card-sub">Tentukan radius gratis dan tarif pengantaran motor</div>
+
+          <div class="admin-input-group">
+            <label for="adm-free-km">Radius Pengantaran GRATIS (KM):</label>
+            <input type="number" step="0.5" id="adm-free-km" class="admin-input" placeholder="3.0">
+            <small style="font-size: 0.72rem; color: #64748B;">Pesanan dalam jarak $\le$ angka ini otomatis bebas biaya ongkir.</small>
+          </div>
+
+          <div class="admin-input-group">
+            <label for="adm-rate-km">Tarif per KM jika lebih dari radius gratis (Rp):</label>
+            <input type="number" id="adm-rate-km" class="admin-input" placeholder="2000">
+            <small style="font-size: 0.72rem; color: #64748B;">Contoh: Rp 2.000 / km tambahan.</small>
+          </div>
+
+          <button type="button" id="btn-save-all-settings" class="btn-admin-save" style="margin-top: 1.5rem;">
+            💾 Simpan Semua Pengaturan ke Database
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer style="text-align: center; padding: 2rem; color: #94A3B8; font-size: 0.8rem;">
+    MugCustom Studio &bull; Halaman Admin Setup Private &bull; Terhubung Google Sheets Cloud
+  </footer>
+
+  <!-- Leaflet JS & Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="adminsetup.js"></script>
+</body>
+</html>

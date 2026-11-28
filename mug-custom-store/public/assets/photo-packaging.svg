@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgGradBox" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FBF7F0"/>
+      <stop offset="60%" stop-color="#EFE4D3"/>
+      <stop offset="100%" stop-color="#D9C7B0"/>
+    </radialGradient>
+    <linearGradient id="woodGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C29A6C"/>
+      <stop offset="40%" stop-color="#A57B4D"/>
+      <stop offset="100%" stop-color="#6E4D27"/>
+    </linearGradient>
+    <linearGradient id="satinMaroon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#580E17"/>
+      <stop offset="40%" stop-color="#881326"/>
+      <stop offset="70%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#580E17"/>
+    </linearGradient>
+    <linearGradient id="kraftBag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A373"/>
+      <stop offset="50%" stop-color="#C5905C"/>
+      <stop offset="100%" stop-color="#AC7743"/>
+    </linearGradient>
+    <filter id="shadowBox" x="-20%" y="-10%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#3B2610" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="500" fill="url(#bgGradBox)"/>
+
+  <!-- Table -->
+  <rect x="0" y="270" width="500" height="230" fill="url(#woodGrad3)"/>
+  <line x1="0" y1="315" x2="500" y2="315" stroke="#7A562D" stroke-width="1.5" opacity="0.35"/>
+  <line x1="0" y1="380" x2="500" y2="380" stroke="#5E3E1A" stroke-width="2" opacity="0.3"/>
+
+  <!-- Shadows -->
+  <ellipse cx="180" cy="405" rx="90" ry="22" fill="#3E240D" opacity="0.35" filter="url(#shadowBox)"/>
+  <ellipse cx="365" cy="415" rx="80" ry="20" fill="#3E240D" opacity="0.3" filter="url(#shadowBox)"/>
+
+  <!-- KRAFT PAPER BAG (SEBELAH KANAN) -->
+  <!-- Paper bag twisted handles -->
+  <path d="M 335 150 Q 335 80 365 80 Q 395 80 395 150" fill="none" stroke="#8C5C32" stroke-width="7" stroke-linecap="round"/>
+  <!-- Bag Body -->
+  <polygon points="310,140 420,140 435,395 295,395" fill="url(#kraftBag)" filter="url(#shadowBox)"/>
+  <!-- Fold creases on kraft paper -->
+  <polygon points="310,140 335,160 330,395 295,395" fill="#B37D49" opacity="0.6"/>
+  <line x1="365" y1="160" x2="365" y2="395" stroke="#9A6635" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- BOX MUG WINDOW PUTIH (SEBELAH KIRI) -->
+  <!-- Box Body (Solid White Cardboard) -->
+  <polygon points="90,210 240,210 260,390 100,390" fill="#FAF8F5" filter="url(#shadowBox)"/>
+  <!-- Box Top Flap -->
+  <polygon points="90,210 120,170 270,170 240,210" fill="#F0EDE4"/>
+  <!-- Box Right Solid Side (No window, 100% solid white cardboard) -->
+  <polygon points="240,210 270,170 285,340 260,390" fill="#E4DDD0"/>
+
+  <!-- FRONT WINDOW MIKA (CUMA 1 JENDELA DI DEPAN) -->
+  <rect x="115" y="235" width="95" height="125" rx="6" fill="#262626" opacity="0.85"/>
+  <!-- Visible Mug inside clear window -->
+  <rect x="125" y="250" width="75" height="95" rx="8" fill="#FFFFFF"/>
+  <circle cx="162" cy="285" r="18" fill="#FBBF24"/>
+  <path d="M 155 285 L 169 285" stroke="#B45309" stroke-width="3"/>
+  <text x="162" y="325" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" fill="#4B5563" text-anchor="middle">SMILE ✨</text>
+  <!-- Window Glass Glint reflection -->
+  <polygon points="120,235 150,235 125,360 115,360" fill="#FFFFFF" opacity="0.35"/>
+
+  <!-- PITA SATIN MAROON (DIGESER KE PINGGIR KANAN BINGKAI AGAR JENDELA TIDAK KETUTUP) -->
+  <!-- Vertical Ribbon shifted to the right edge of front face -->
+  <rect x="220" y="210" width="16" height="175" fill="url(#satinMaroon)"/>
+  <!-- Ribbon on top lid -->
+  <polygon points="220,210 248,170 262,170 236,210" fill="url(#satinMaroon)"/>
+
+  <!-- MAROON SATIN BOW (IKAT SIMPUL DI ATAS KOTAK) -->
+  <!-- Left bow loop -->
+  <ellipse cx="230" cy="160" rx="20" ry="12" transform="rotate(-30 230 160)" fill="url(#satinMaroon)"/>
+  <!-- Right bow loop -->
+  <ellipse cx="265" cy="160" rx="20" ry="12" transform="rotate(30 265 160)" fill="url(#satinMaroon)"/>
+  <!-- Center ribbon knot -->
+  <circle cx="248" cy="165" r="9" fill="#580E17"/>
+
+  <!-- HANG TAG (KARTU UCAPAN KERTAS BC/KRAFT) MENJUNTAI CANTIK -->
+  <g transform="rotate(18 250 175)">
+    <!-- String -->
+    <line x1="248" y1="172" x2="248" y2="195" stroke="#78350F" stroke-width="1.8"/>
+    <!-- Tag Card -->
+    <polygon points="230,195 266,195 272,205 272,245 224,245 224,205" fill="#FEF3C7" stroke="#D97706" stroke-width="1" filter="url(#shadowBox)"/>
+    <circle cx="248" cy="204" r="3" fill="#FFFFFF" stroke="#D97706" stroke-width="1"/>
+    <text x="248" y="222" font-family="'Plus Jakarta Sans', cursive, sans-serif" font-size="7" font-weight="bold" fill="#92400E" text-anchor="middle">Special</text>
+    <text x="248" y="233" font-family="'Plus Jakarta Sans', sans-serif" font-size="5.5" font-weight="600" fill="#B45309" text-anchor="middle">For You ❤️</text>
+  </g>
+</svg>
